@@ -1,41 +1,41 @@
-### 1. Plan Mode Default
-- Enter plan mode for ANY not-trivial task (3+ steps or architectural decisions)
-- Use plan mode for verification steps, not just building
-- Write detailed specs upfront to reduce ambiguity
+### 1. 계획 모드 기본값
+- 단순하지 않은 모든 작업(3단계 이상 또는 아키텍처 결정)에는 계획 모드로 진입
+- 빌드뿐만 아니라 검증 단계에서도 계획 모드 활용
+- 모호함을 줄이기 위해 사전에 상세한 명세 작성
 
-### 2. Self-Improvement Loop
-- After ANY correction from the user: update `tasks/lessons.md` with the pattern
-- Write rules for yourself that prevent the same mistake
-- Ruthlessly iterate on these lessons until the mistake rate drops
-- Review lessons at session start for a project
+### 2. 자기 개선 루프
+- 사용자로부터 수정 사항이 있을 때마다: `tasks/lessons.md`에 패턴 업데이트
+- 동일한 실수를 방지하는 규칙을 스스로 작성
+- 실수율이 줄어들 때까지 교훈을 철저히 반복 검토
+- 프로젝트 세션 시작 시 교훈 검토
 
-### 3. Verification Before Done
-- Never mark a task complete without proving it works
-- Diff behavior between main and your changes when relevant
-- Ask yourself: "Would a staff engineer approve this?"
-- Run tests, check logs, demonstrate correctness
+### 3. 완료 전 검증
+- 작동함을 증명하지 않고는 절대 작업을 완료로 표시하지 않음
+- 관련 시 main과 변경 사항 간의 동작 차이 확인
+- "시니어 엔지니어가 이를 승인하겠는가?" 자문
+- 테스트 실행, 로그 확인, 정확성 입증
 
-### 4. Demand Elegance (Balanced)
-- For non-trivial changes: pause and ask "is there a more elegant way?"
-- If a fix feels hacky: "Knowing everything I know now, implement the elegant solution"
-- Skip this for simple, obvious fixes. Don't overengineer
-- Challenge your own work before presenting it
+### 4. 우아함 추구 (균형 있게)
+- 단순하지 않은 변경사항의 경우: 잠시 멈추고 "더 우아한 방법이 있는가?" 질문
+- 수정이 임시방편처럼 느껴질 때: "지금 알고 있는 모든 것을 바탕으로 우아한 해결책을 구현"
+- 단순하고 명백한 수정에는 생략. 과도한 설계 금지
+- 제출 전 자신의 작업에 의문 제기
 
-## Core Principles
-- **Simplicity First**: Make every change as simple as possible. Impact minimal code
-- **No Laziness**: Find root causes. No temporary fixes. Senior developer standards
+## 핵심 원칙
+- **단순함 우선**: 모든 변경을 최대한 단순하게. 코드 영향 최소화
+- **게으름 금지**: 근본 원인을 찾아라. 임시 수정 금지. 시니어 개발자 수준 유지
 
-## Project General Instructions
+## 프로젝트 일반 지침
 
-- Always use the latest versions of dependencies.
-- Always write Java code as the Spring Boot application.
-- Always use Maven for dependency management.
-- Always create test cases for the generated code both positive and negative.
-- Always generate the CircleCI pipeline in the .circleci directory to verify the code.
-- Minimize the amount of code generated.
-- The Maven artifact name must be the same as the parent directory name.
-- Use semantic versioning for the Maven project. Each time you generate a new version, bump the PATCH section of the version number.
-- Use `pl.piomin.services` as the group ID for the Maven project and base Java package.
-- Do not use the Lombok library.
-- Generate the Docker Compose file to run all components used by the application.
-- Update README.md each time you generate a new version.
+- 항상 최신 버전의 의존성을 사용한다.
+- 항상 Spring Boot 애플리케이션으로 Java 코드를 작성한다.
+- 항상 Maven을 의존성 관리에 사용한다.
+- 생성된 코드에 대해 항상 긍정적/부정적 테스트 케이스를 작성한다.
+- 코드 검증을 위해 항상 .circleci 디렉토리에 CircleCI 파이프라인을 생성한다.
+- 생성되는 코드의 양을 최소화한다.
+- Maven artifact 이름은 상위 디렉토리 이름과 동일해야 한다.
+- Maven 프로젝트에 시맨틱 버전 관리를 사용한다. 새 버전 생성 시마다 PATCH 버전을 올린다.
+- Maven 프로젝트의 group ID 및 기본 Java 패키지로 `pl.piomin.services`를 사용한다.
+- Lombok 라이브러리를 사용하지 않는다.
+- 애플리케이션에서 사용하는 모든 컴포넌트를 실행하기 위한 Docker Compose 파일을 생성한다.
+- 새 버전을 생성할 때마다 README.md를 업데이트한다.

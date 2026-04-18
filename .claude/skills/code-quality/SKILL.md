@@ -1,31 +1,31 @@
 ---
 name: code-quality
-description: Comprehensive code review for Java - clean code principles, API contracts, null safety, exception handling, and performance. Use when user says "review code", "refactor", "check API", or before merging changes.
+description: Java 종합 코드 리뷰 - 클린 코드 원칙, API 계약, null 안전성, 예외 처리, 성능. "코드 리뷰", "리팩토링", "API 확인" 또는 변경사항 병합 전에 사용하세요.
 ---
 
-# Code Quality Review Skill
+# 코드 품질 리뷰 스킬
 
-Systematic code review combining clean code principles, API design, and Java best practices.
+클린 코드 원칙, API 설계, Java 모범 사례를 결합한 체계적인 코드 리뷰.
 
-## When to Use
-- "review this code" / "code review" / "check this PR"
-- "refactor" / "clean this code" / "improve readability"
-- "review API" / "check endpoints" / "REST review"
-- Before merging PR or releasing API changes
+## 사용 시기
+- "이 코드 리뷰해줘" / "코드 리뷰" / "이 PR 확인해줘"
+- "리팩토링" / "이 코드 정리해줘" / "가독성 개선"
+- "API 리뷰" / "엔드포인트 확인" / "REST 리뷰"
+- PR 병합 전 또는 API 변경 사항 릴리즈 전
 
-## Review Strategy
+## 리뷰 전략
 
-1. **Quick scan** - Understand intent, identify scope
-2. **Checklist pass** - Apply relevant categories below
-3. **Summary** - List findings by severity (Critical → Minor → Good)
+1. **빠른 스캔** - 의도 파악, 범위 식별
+2. **체크리스트 통과** - 아래 관련 카테고리 적용
+3. **요약** - 심각도별 발견 사항 나열 (심각 → 경미 → 양호)
 
 ---
 
-## Clean Code Principles
+## 클린 코드 원칙
 
 ### DRY - Don't Repeat Yourself
 
-**Violation:**
+**위반:**
 ```java
 // ❌ Duplicated validation logic
 public void createUser(UserRequest req) {
@@ -41,7 +41,7 @@ public void updateUser(UserRequest req) {
 }
 ```
 
-**Fix:**
+**수정:**
 ```java
 // ✅ Single source of truth
 public class EmailValidator {
@@ -55,7 +55,7 @@ public class EmailValidator {
 
 ### KISS - Keep It Simple
 
-**Violation:**
+**위반:**
 ```java
 // ❌ Over-engineered
 public interface UserFactory {
@@ -66,7 +66,7 @@ public class ConcreteUserFactory implements UserFactory {
 }
 ```
 
-**Fix:**
+**수정:**
 ```java
 // ✅ Simple
 public User createUser() { return new User(); }
@@ -74,13 +74,13 @@ public User createUser() { return new User(); }
 
 ### YAGNI - You Aren't Gonna Need It
 
-**Violation:**
+**위반:**
 ```java
 // ❌ Premature abstraction
 public class ConfigurableUserServiceFactoryProvider { }
 ```
 
-**Fix:**
+**수정:**
 ```java
 // ✅ Implement when actually needed
 public class UserService { }
@@ -88,19 +88,19 @@ public class UserService { }
 
 ---
 
-## API Contract Review
+## API 계약 리뷰
 
-### HTTP Verb Semantics
+### HTTP 동사 의미론
 
-| Verb | Use For | Idempotent | Safe |
+| 동사 | 사용 목적 | 멱등성 | 안전성 |
 |------|---------|------------|------|
-| GET | Retrieve resource | Yes | Yes |
-| POST | Create new resource | No | No |
-| PUT | Replace entire resource | Yes | No |
-| PATCH | Partial update | No* | No |
-| DELETE | Remove resource | Yes | No |
+| GET | 리소스 조회 | Yes | Yes |
+| POST | 새 리소스 생성 | No | No |
+| PUT | 전체 리소스 교체 | Yes | No |
+| PATCH | 부분 업데이트 | No* | No |
+| DELETE | 리소스 삭제 | Yes | No |
 
-**Common Mistakes:**
+**일반적인 실수:**
 ```java
 // ❌ POST for retrieval
 @PostMapping("/users/search")
@@ -119,7 +119,7 @@ public void activate(@PathVariable Long id) { }
 public ResponseEntity<Void> activate(@PathVariable Long id) { }
 ```
 
-### API Versioning
+### API 버전 관리
 
 ```java
 // ✅ URL path versioning (recommended)
@@ -131,19 +131,19 @@ public class UserControllerV1 { }
 @RequestMapping("/users")  // Breaking changes affect all clients
 ```
 
-### Response Status Codes
+### 응답 상태 코드
 
-| Code | Use Case | Example |
+| 코드 | 사용 경우 | 예시 |
 |------|----------|---------|
-| 200 OK | Successful GET/PUT/PATCH | Found resource |
-| 201 Created | Successful POST | New resource created |
-| 204 No Content | Successful DELETE | Resource deleted |
-| 400 Bad Request | Validation failure | Invalid input |
-| 404 Not Found | Resource doesn't exist | User not found |
-| 409 Conflict | State conflict | Duplicate email |
-| 500 Server Error | Unexpected error | Database down |
+| 200 OK | 성공적인 GET/PUT/PATCH | 리소스 조회 |
+| 201 Created | 성공적인 POST | 새 리소스 생성 |
+| 204 No Content | 성공적인 DELETE | 리소스 삭제 |
+| 400 Bad Request | 유효성 검사 실패 | 잘못된 입력 |
+| 404 Not Found | 리소스 미존재 | 사용자 없음 |
+| 409 Conflict | 상태 충돌 | 이메일 중복 |
+| 500 Server Error | 예상치 못한 오류 | 데이터베이스 다운 |
 
-### DTO vs Entity Exposure
+### DTO vs 엔티티 노출
 
 ```java
 // ❌ Exposing JPA entity
@@ -161,11 +161,11 @@ public UserResponse getUser(@PathVariable Long id) {
 
 ---
 
-## Java Code Review Checklist
+## Java 코드 리뷰 체크리스트
 
-### Null Safety
+### Null 안전성
 
-**Check for:**
+**확인 사항:**
 ```java
 // ❌ NPE risk
 String name = user.getName().toUpperCase();
@@ -180,15 +180,15 @@ if (user.getName() == null) return "";
 return user.getName().toUpperCase();
 ```
 
-**Flags:**
-- Chained calls without null checks
-- `Optional.get()` without `isPresent()`
-- Returning `null` instead of `Optional` or empty collection
-- Missing `@Nullable`/`@NonNull` on public APIs
+**플래그:**
+- null 확인 없는 연쇄 호출
+- `isPresent()` 없는 `Optional.get()`
+- `Optional` 또는 빈 컬렉션 대신 `null` 반환
+- public API에 `@Nullable`/`@NonNull` 누락
 
-### Exception Handling
+### 예외 처리
 
-**Check for:**
+**확인 사항:**
 ```java
 // ❌ Swallowing exceptions
 try {
@@ -207,15 +207,15 @@ catch (IOException e) {
 }
 ```
 
-**Flags:**
-- Empty catch blocks
-- Catching `Exception` or `Throwable` (too broad)
-- Not logging exceptions
-- Creating new exception without original cause
+**플래그:**
+- 빈 catch 블록
+- `Exception` 또는 `Throwable` 캐치 (너무 광범위)
+- 예외 미로깅
+- 원래 원인 없이 새 예외 생성
 
-### Resource Management
+### 리소스 관리
 
-**Check for:**
+**확인 사항:**
 ```java
 // ❌ Resource leak
 FileInputStream fis = new FileInputStream(file);
@@ -228,9 +228,9 @@ try (FileInputStream fis = new FileInputStream(file)) {
 }  // Auto-closed
 ```
 
-### Transaction Boundaries
+### 트랜잭션 경계
 
-**Check for:**
+**확인 사항:**
 ```java
 // ❌ Missing transaction
 public void createUser(UserRequest request) {
@@ -248,9 +248,9 @@ public void createUser(UserRequest request) {
 }
 ```
 
-### Naming Conventions
+### 명명 규칙
 
-**Good:**
+**좋음:**
 ```java
 // ✅ Clear intent
 public List<User> findActiveUsersByRole(String role) { }
@@ -258,7 +258,7 @@ public boolean isEmailValid(String email) { }
 public void activateUser(Long userId) { }
 ```
 
-**Bad:**
+**나쁨:**
 ```java
 // ❌ Unclear
 public List<User> get(String s) { }
@@ -266,9 +266,9 @@ public boolean check(String str) { }
 public void doStuff(Long id) { }
 ```
 
-### Performance
+### 성능
 
-**Check for:**
+**확인 사항:**
 ```java
 // ❌ N+1 query problem
 List<User> users = userRepository.findAll();
@@ -289,7 +289,7 @@ Page<User> users = userRepository.findAll(PageRequest.of(0, 20));
 
 ---
 
-## Review Output Format
+## 리뷰 출력 형식
 
 ```markdown
 ## Code Review: [Component/Feature Name]
@@ -317,23 +317,23 @@ Page<User> users = userRepository.findAll(PageRequest.of(0, 20));
 
 ---
 
-## Quick Reference Flags
+## 빠른 참조 플래그
 
-| Category | Red Flags |
+| 카테고리 | 위험 신호 |
 |----------|-----------|
-| **Null Safety** | Chained calls, Optional.get(), returning null |
-| **Exceptions** | Empty catch, broad catch, lost stack trace |
-| **Resources** | Manual close(), missing try-with-resources |
-| **API Design** | Wrong HTTP verb, no versioning, entity exposure |
-| **Transactions** | Multi-step writes without @Transactional |
-| **Performance** | N+1 queries, loading all data, missing indexes |
-| **Clean Code** | Code duplication, magic numbers, unclear names |
+| **Null 안전성** | 연쇄 호출, Optional.get(), null 반환 |
+| **예외** | 빈 catch, 광범위한 catch, 스택 추적 손실 |
+| **리소스** | 수동 close(), try-with-resources 누락 |
+| **API 설계** | 잘못된 HTTP 동사, 버전 관리 없음, 엔티티 노출 |
+| **트랜잭션** | @Transactional 없는 다단계 쓰기 |
+| **성능** | N+1 쿼리, 전체 데이터 로딩, 인덱스 누락 |
+| **클린 코드** | 코드 중복, 매직 넘버, 불명확한 이름 |
 
 ---
 
-## Severity Levels
+## 심각도 수준
 
-- **Critical** - Security, data loss, crash risk → Must fix before merge
-- **Important** - Performance, maintainability, correctness → Should fix
-- **Code Smell** - Style, complexity, minor issues → Nice to have
-- **Good** - Positive feedback to reinforce good practices
+- **Critical (심각)** - 보안, 데이터 손실, 크래시 위험 → 병합 전 반드시 수정
+- **Important (중요)** - 성능, 유지보수성, 정확성 → 수정 권장
+- **Code Smell (코드 스멜)** - 스타일, 복잡도, 경미한 이슈 → 있으면 좋음
+- **Good (양호)** - 좋은 관행을 강화하기 위한 긍정적 피드백

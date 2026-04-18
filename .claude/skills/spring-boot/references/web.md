@@ -1,6 +1,6 @@
-# Web Layer - Controllers & REST APIs
+# 웹 레이어 - 컨트롤러 & REST API
 
-## REST Controller Pattern
+## REST 컨트롤러 패턴
 
 ```java
 @RestController
@@ -54,7 +54,7 @@ public class UserController {
 }
 ```
 
-## Request DTOs with Validation
+## 유효성 검사가 있는 요청 DTO
 
 ```java
 public record UserCreateRequest(
@@ -87,7 +87,7 @@ public record UserUpdateRequest(
 ) {}
 ```
 
-## Response DTOs
+## 응답 DTO
 
 ```java
 public record UserResponse(
@@ -113,7 +113,7 @@ public record UserResponse(
 }
 ```
 
-## Global Exception Handling
+## 전역 예외 처리
 
 ```java
 @RestControllerAdvice
@@ -197,7 +197,7 @@ record ValidationErrorResponse(
 ) {}
 ```
 
-## Custom Validation
+## 커스텀 유효성 검사
 
 ```java
 @Target({ElementType.FIELD, ElementType.PARAMETER})
@@ -225,7 +225,7 @@ public class UniqueEmailValidator implements ConstraintValidator<UniqueEmail, St
 }
 ```
 
-## WebClient for External APIs
+## 외부 API를 위한 WebClient
 
 ```java
 @Configuration
@@ -271,7 +271,7 @@ public class ExternalApiService {
 }
 ```
 
-## CORS Configuration
+## CORS 설정
 
 ```java
 @Configuration
@@ -289,16 +289,16 @@ public class WebConfig implements WebMvcConfigurer {
 }
 ```
 
-## Quick Reference
+## 빠른 참조
 
-| Annotation | Purpose |
+| 어노테이션 | 목적 |
 |------------|---------|
-| `@RestController` | Marks class as REST controller (combines @Controller + @ResponseBody) |
-| `@RequestMapping` | Maps HTTP requests to handler methods |
-| `@GetMapping/@PostMapping` | HTTP method-specific mappings |
-| `@PathVariable` | Extracts values from URI path |
-| `@RequestParam` | Extracts query parameters |
-| `@RequestBody` | Binds request body to method parameter |
-| `@Valid` | Triggers validation on request body |
-| `@RestControllerAdvice` | Global exception handling for REST controllers |
-| `@ResponseStatus` | Sets HTTP status code for method |
+| `@RestController` | REST 컨트롤러로 표시 (@Controller + @ResponseBody 결합) |
+| `@RequestMapping` | HTTP 요청을 핸들러 메서드에 매핑 |
+| `@GetMapping/@PostMapping` | HTTP 메서드별 매핑 |
+| `@PathVariable` | URI 경로에서 값 추출 |
+| `@RequestParam` | 쿼리 파라미터 추출 |
+| `@RequestBody` | 요청 바디를 메서드 파라미터에 바인딩 |
+| `@Valid` | 요청 바디 유효성 검사 트리거 |
+| `@RestControllerAdvice` | REST 컨트롤러를 위한 전역 예외 처리 |
+| `@ResponseStatus` | 메서드의 HTTP 상태 코드 설정 |

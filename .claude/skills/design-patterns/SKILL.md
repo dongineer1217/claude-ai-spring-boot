@@ -1,34 +1,34 @@
 ---
 name: design-patterns
-description: Common design patterns with Java examples (Factory, Builder, Strategy, Observer, Decorator, etc.). Use when user asks "implement pattern", "use factory", "strategy pattern", or when designing extensible components.
+description: Java 예시를 갖춘 일반적인 디자인 패턴 (Factory, Builder, Strategy, Observer, Decorator 등). 사용자가 "패턴 구현", "팩토리 사용", "전략 패턴" 또는 확장 가능한 컴포넌트를 설계할 때 사용하세요.
 ---
 
-# Design Patterns Skill
+# 디자인 패턴 스킬
 
-Quick reference for common design patterns in Java.
+Java에서 일반적인 디자인 패턴에 대한 빠른 참조 가이드.
 
-## When to Use
-- User asks to implement a specific pattern
-- Designing extensible/flexible components
-- Refactoring rigid code
+## 사용 시기
+- 사용자가 특정 패턴 구현을 요청할 때
+- 확장 가능하고 유연한 컴포넌트를 설계할 때
+- 경직된 코드를 리팩토링할 때
 
-## Quick Reference: When to Use What
+## 빠른 참조: 언제 무엇을 사용할까
 
-| Problem | Pattern | Use When |
+| 문제 | 패턴 | 사용 시기 |
 |---------|---------|----------|
-| Complex object construction | **Builder** | Many parameters, some optional |
-| Create objects without specifying class | **Factory** | Type determined at runtime |
-| Multiple algorithms, swap at runtime | **Strategy** | Behavior varies by context |
-| Add behavior without changing class | **Decorator** | Dynamic composition needed |
-| Notify multiple objects of changes | **Observer** | One-to-many dependency |
-| Convert incompatible interfaces | **Adapter** | Integrate legacy/3rd party code |
+| 복잡한 객체 생성 | **Builder** | 많은 파라미터, 일부 선택적 |
+| 클래스 지정 없이 객체 생성 | **Factory** | 타입이 런타임에 결정 |
+| 다중 알고리즘, 런타임 교체 | **Strategy** | 컨텍스트에 따라 동작이 다름 |
+| 클래스 변경 없이 동작 추가 | **Decorator** | 동적 구성이 필요 |
+| 변경 사항을 여러 객체에 알림 | **Observer** | 일대다 의존성 |
+| 호환되지 않는 인터페이스 변환 | **Adapter** | 레거시/서드파티 코드 통합 |
 
 ---
 
-## Creational Patterns
+## 생성 패턴
 
 ### Builder
-**Problem:** Telescoping constructors, many optional parameters
+**문제:** 텔레스코핑 생성자, 많은 선택적 파라미터
 
 ```java
 // ✅ Builder pattern
@@ -75,7 +75,7 @@ User user = User.builder("John", "john@example.com")
 ```
 
 ### Factory
-**Problem:** Create objects without knowing exact class upfront
+**문제:** 구체적인 클래스를 미리 알지 못하고 객체 생성
 
 ```java
 // ✅ Factory pattern
@@ -116,10 +116,10 @@ public class NotificationFactory {
 
 ---
 
-## Behavioral Patterns
+## 행동 패턴
 
 ### Strategy
-**Problem:** Multiple algorithms for same operation, choose at runtime
+**문제:** 동일한 연산에 대한 다중 알고리즘, 런타임에 선택
 
 ```java
 // ✅ Strategy pattern
@@ -163,7 +163,7 @@ cart.setPaymentStrategy(creditCard);
 ```
 
 ### Observer
-**Problem:** Notify multiple objects when state changes
+**문제:** 상태 변경 시 여러 객체에 알림
 
 ```java
 // ✅ Spring Events (preferred)
@@ -199,10 +199,10 @@ public class EmailListener {
 
 ---
 
-## Structural Patterns
+## 구조 패턴
 
 ### Decorator
-**Problem:** Add behavior dynamically without modifying class
+**문제:** 클래스 수정 없이 동적으로 동작 추가
 
 ```java
 // ✅ Decorator pattern
@@ -240,7 +240,7 @@ coffee = new SugarDecorator(coffee);
 ```
 
 ### Adapter
-**Problem:** Make incompatible interfaces work together
+**문제:** 호환되지 않는 인터페이스를 함께 작동하도록 만들기
 
 ```java
 // ✅ Adapter pattern
@@ -270,20 +270,20 @@ player.play("song.mp3");
 
 ---
 
-## Pattern Selection Guide
+## 패턴 선택 가이드
 
-| Situation | Pattern |
+| 상황 | 패턴 |
 |-----------|---------|
-| Object creation is complex | Builder, Factory |
-| Need to add features dynamically | Decorator |
-| Multiple implementations of algorithm | Strategy |
-| React to state changes | Observer |
-| Integrate with legacy code | Adapter |
+| 객체 생성이 복잡할 때 | Builder, Factory |
+| 동적으로 기능을 추가해야 할 때 | Decorator |
+| 알고리즘의 다중 구현이 필요할 때 | Strategy |
+| 상태 변경에 반응해야 할 때 | Observer |
+| 레거시 코드와 통합할 때 | Adapter |
 
-## Anti-Patterns to Avoid
+## 피해야 할 안티패턴
 
-| Anti-Pattern | Problem | Better Approach |
+| 안티패턴 | 문제 | 더 나은 접근 |
 |--------------|---------|-----------------|
-| Singleton abuse | Global state, hard to test | Dependency Injection |
-| Factory everywhere | Over-engineering | Simple `new` if type known |
-| Deep decorator chains | Hard to debug | Composition, keep chains short |
+| Singleton 남용 | 전역 상태, 테스트 어려움 | 의존성 주입 |
+| Factory 남발 | 과도한 설계 | 타입을 알면 단순 `new` 사용 |
+| 깊은 Decorator 체인 | 디버깅 어려움 | 구성 활용, 체인 짧게 유지 |

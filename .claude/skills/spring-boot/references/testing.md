@@ -1,6 +1,6 @@
-# Testing - Spring Boot Test
+# 테스팅 - Spring Boot Test
 
-## Unit Testing with JUnit 5
+## JUnit 5를 활용한 단위 테스팅
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -70,7 +70,7 @@ class UserServiceTest {
 }
 ```
 
-## Integration Testing with @SpringBootTest
+## @SpringBootTest를 활용한 통합 테스팅
 
 ```java
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -142,7 +142,7 @@ class UserIntegrationTest {
 }
 ```
 
-## Web Layer Testing with MockMvc
+## MockMvc를 활용한 웹 레이어 테스팅
 
 ```java
 @WebMvcTest(UserController.class)
@@ -226,7 +226,7 @@ class UserControllerTest {
 }
 ```
 
-## Data JPA Testing
+## Data JPA 테스팅
 
 ```java
 @DataJpaTest
@@ -310,7 +310,7 @@ class UserRepositoryTest {
 }
 ```
 
-## Testcontainers for Database
+## 데이터베이스를 위한 Testcontainers
 
 ```java
 @SpringBootTest
@@ -364,7 +364,7 @@ class UserServiceIntegrationTest {
 }
 ```
 
-## Testing Reactive Endpoints with WebTestClient
+## WebTestClient로 리액티브 엔드포인트 테스팅
 
 ```java
 @WebFluxTest(UserReactiveController.class)
@@ -444,7 +444,7 @@ class UserReactiveControllerTest {
 }
 ```
 
-## Testing Configuration
+## 테스팅 설정
 
 ```java
 // application-test.yml
@@ -489,7 +489,7 @@ public class TestConfig {
 }
 ```
 
-## Test Fixtures with @DataJpaTest
+## @DataJpaTest를 활용한 테스트 픽스처
 
 ```java
 @Component
@@ -517,28 +517,28 @@ public class TestDataFactory {
 }
 ```
 
-## Quick Reference
+## 빠른 참조
 
-| Annotation | Purpose |
+| 어노테이션 | 목적 |
 |------------|---------|
-| `@SpringBootTest` | Full application context integration test |
-| `@WebMvcTest` | Test MVC controllers with mocked services |
-| `@WebFluxTest` | Test reactive controllers |
-| `@DataJpaTest` | Test JPA repositories with in-memory database |
-| `@MockBean` | Add mock bean to Spring context |
-| `@WithMockUser` | Mock authenticated user for security tests |
-| `@Testcontainers` | Enable Testcontainers support |
-| `@ActiveProfiles` | Activate specific Spring profiles for test |
+| `@SpringBootTest` | 전체 애플리케이션 컨텍스트 통합 테스트 |
+| `@WebMvcTest` | 모의 서비스로 MVC 컨트롤러 테스트 |
+| `@WebFluxTest` | 리액티브 컨트롤러 테스트 |
+| `@DataJpaTest` | 인메모리 데이터베이스로 JPA 리포지토리 테스트 |
+| `@MockBean` | Spring 컨텍스트에 모의 빈 추가 |
+| `@WithMockUser` | 보안 테스트를 위한 인증된 사용자 모의 |
+| `@Testcontainers` | Testcontainers 지원 활성화 |
+| `@ActiveProfiles` | 테스트를 위한 특정 Spring 프로파일 활성화 |
 
-## Testing Best Practices
+## 테스팅 모범 사례
 
-- Write tests following AAA pattern (Arrange, Act, Assert)
-- Use descriptive test names with @DisplayName
-- Mock external dependencies, use real DB with Testcontainers
-- Achieve 85%+ code coverage
-- Test happy path and edge cases
-- Use @Transactional for test data cleanup
-- Separate unit tests from integration tests
-- Use parameterized tests for multiple scenarios
-- Test security rules and validation
-- Keep tests fast and independent
+- AAA 패턴(Arrange, Act, Assert)을 따라 테스트 작성
+- @DisplayName으로 설명적인 테스트 이름 사용
+- 외부 의존성은 모의, 데이터베이스는 Testcontainers로 실제 사용
+- 85%+ 코드 커버리지 달성
+- 해피 패스와 엣지 케이스 테스트
+- 테스트 데이터 정리에 @Transactional 사용
+- 단위 테스트와 통합 테스트 분리
+- 여러 시나리오에 파라미터화 테스트 사용
+- 보안 규칙과 유효성 검사 테스트
+- 테스트를 빠르고 독립적으로 유지

@@ -1,26 +1,26 @@
 ---
 name: logging-patterns
-description: Java logging best practices with SLF4J, structured logging (JSON), and MDC for request tracing. Includes AI-friendly log formats for Claude Code debugging. Use when user asks about logging, debugging application flow, or analyzing logs.
+description: SLF4J, 구조화 로깅 (JSON), 요청 추적을 위한 MDC를 사용한 Java 로깅 모범 사례. Claude Code 디버깅을 위한 AI 친화적 로그 형식 포함. 로깅, 애플리케이션 흐름 디버깅, 로그 분석에 대해 묻는 경우 사용하세요.
 ---
 
-# Logging Patterns Skill
+# 로깅 패턴 스킬
 
-Effective logging for Java applications with focus on structured, AI-parsable formats.
+구조화된 AI 파싱 가능한 형식에 중점을 둔 Java 애플리케이션을 위한 효과적인 로깅.
 
-## When to Use
-- User says "add logging" / "improve logs" / "debug this"
-- Analyzing application flow from logs
-- Setting up structured logging (JSON)
-- Request tracing with correlation IDs
-- AI/Claude Code needs to analyze application behavior
+## 사용 시기
+- 사용자가 "로깅 추가" / "로그 개선" / "디버깅"을 말할 때
+- 로그에서 애플리케이션 흐름 분석
+- 구조화 로깅 (JSON) 설정
+- 상관관계 ID를 사용한 요청 추적
+- AI/Claude Code가 애플리케이션 동작을 분석해야 할 때
 
 ---
 
-## AI-Friendly Logging
+## AI 친화적 로깅
 
-> **Key insight:** JSON logs are better for AI analysis - faster parsing, fewer tokens, direct field access.
+> **핵심 인사이트:** JSON 로그는 AI 분석에 더 적합합니다 - 빠른 파싱, 적은 토큰, 직접 필드 접근.
 
-### Why JSON for AI/Claude Code?
+### AI/Claude Code에 JSON이 좋은 이유
 
 ```
 # Text format - AI must "interpret" the string
@@ -30,14 +30,14 @@ Effective logging for Java applications with focus on structured, AI-parsable fo
 {"timestamp":"2026-01-29T10:15:30Z","level":"INFO","orderId":12345,"userId":"user-789","total":99.99}
 ```
 
-| Aspect | Text | JSON |
+| 측면 | 텍스트 | JSON |
 |--------|------|------|
-| Parsing | Regex/interpretation | Direct field access |
-| Token usage | Higher (repeated patterns) | Lower (structured) |
-| Error extraction | Parse stack trace text | `exception` field |
-| Filtering | grep patterns | `jq` queries |
+| 파싱 | 정규식/해석 | 직접 필드 접근 |
+| 토큰 사용 | 높음 (반복 패턴) | 낮음 (구조화됨) |
+| 오류 추출 | 스택 추적 텍스트 파싱 | `exception` 필드 |
+| 필터링 | grep 패턴 | `jq` 쿼리 |
 
-### Recommended Setup for AI-Assisted Development
+### AI 지원 개발을 위한 권장 설정
 
 ```yaml
 # application.yml - JSON by default
@@ -54,7 +54,7 @@ logging:
 # java -jar app.jar --spring.profiles.active=human-logs
 ```
 
-### Log Format Optimized for AI Analysis
+### AI 분석에 최적화된 로그 형식
 
 ```json
 {
@@ -71,15 +71,15 @@ logging:
 }
 ```
 
-**Key fields for AI debugging:**
-- `requestId` - group all logs from same request
-- `step` - track progress through flow
-- `duration_ms` - identify slow operations
-- `level` - quick filter for errors
+**AI 디버깅을 위한 핵심 필드:**
+- `requestId` - 동일한 요청의 모든 로그 그룹화
+- `step` - 흐름을 통한 진행 상황 추적
+- `duration_ms` - 느린 작업 식별
+- `level` - 오류 빠른 필터링
 
-### Reading Logs with AI/Claude Code
+### AI/Claude Code로 로그 읽기
 
-When asking AI to analyze logs:
+AI에게 로그 분석을 요청할 때:
 
 ```bash
 # Get recent errors
@@ -92,19 +92,19 @@ cat app.log | jq 'select(.requestId == "req-abc123")'
 cat app.log | jq 'select(.duration_ms > 1000)'
 ```
 
-AI can then:
-1. Parse JSON directly (no guessing)
-2. Follow request flow via requestId
-3. Identify exactly where errors occurred
-4. Measure timing between steps
+AI는 다음을 수행할 수 있습니다:
+1. JSON 직접 파싱 (추측 불필요)
+2. requestId를 통한 요청 흐름 추적
+3. 오류가 발생한 정확한 위치 식별
+4. 단계 간 타이밍 측정
 
 ---
 
-## Quick Setup (Spring Boot 3.4+)
+## 빠른 설정 (Spring Boot 3.4+)
 
-### Native Structured Logging
+### 네이티브 구조화 로깅
 
-Spring Boot 3.4+ has built-in support - no extra dependencies!
+Spring Boot 3.4+는 내장 지원 - 추가 의존성 불필요!
 
 ```yaml
 # application.yml
@@ -116,7 +116,7 @@ logging:
 # Supported formats: logstash, ecs, gelf
 ```
 
-### Profile-Based Switching
+### 프로파일 기반 전환
 
 ```yaml
 # application.yml (default - JSON for AI/prod)
@@ -145,7 +145,7 @@ logging:
     console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
 ```
 
-**Usage:**
+**사용법:**
 ```bash
 # Default: JSON (for AI, CI/CD, production)
 ./mvnw spring-boot:run
@@ -156,7 +156,7 @@ logging:
 
 ---
 
-## Setup for Spring Boot < 3.4
+## Spring Boot < 3.4 설정
 
 ### Logstash Logback Encoder
 
@@ -202,7 +202,7 @@ logging:
 </configuration>
 ```
 
-### Adding Custom Fields (Logstash Encoder)
+### 커스텀 필드 추가 (Logstash Encoder)
 
 ```java
 import static net.logstash.logback.argument.StructuredArguments.kv;
@@ -221,9 +221,9 @@ log.info("Order created",
 
 ---
 
-## SLF4J Basics
+## SLF4J 기본 사항
 
-### Logger Declaration
+### Logger 선언
 
 ```java
 import org.slf4j.Logger;
@@ -237,7 +237,7 @@ public class OrderService {
 }
 ```
 
-### Parameterized Logging
+### 파라미터화 로깅
 
 ```java
 // ✅ GOOD: Evaluated only if level enabled

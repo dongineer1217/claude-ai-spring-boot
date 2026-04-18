@@ -1,6 +1,6 @@
-# Data Access - Spring Data JPA
+# 데이터 접근 - Spring Data JPA
 
-## JPA Entity Pattern
+## JPA 엔티티 패턴
 
 ```java
 @Entity
@@ -111,7 +111,7 @@ public class User {
 }
 ```
 
-## Spring Data JPA Repository
+## Spring Data JPA 리포지토리
 
 ```java
 @Repository
@@ -143,7 +143,7 @@ public interface UserRepository extends JpaRepository<User, Long>,
 }
 ```
 
-## Repository with Specifications
+## Specifications를 활용한 리포지토리
 
 ```java
 public class UserSpecifications {
@@ -190,7 +190,7 @@ public class UserService {
 }
 ```
 
-## Transaction Management
+## 트랜잭션 관리
 
 ```java
 @Service
@@ -259,7 +259,7 @@ public class OrderService {
 }
 ```
 
-## Auditing Configuration
+## 감사 설정
 
 ```java
 @Configuration
@@ -305,7 +305,7 @@ public abstract class AuditableEntity {
 }
 ```
 
-## Projections
+## 프로젝션
 
 ```java
 // Interface-based projection
@@ -337,7 +337,7 @@ List<UserSummary> summaries = userRepository.findAllBy();
 List<UserSummaryDto> dtos = userRepository.findAllBy(UserSummaryDto.class);
 ```
 
-## Query Optimization
+## 쿼리 최적화
 
 ```java
 @Service
@@ -381,7 +381,7 @@ public class UserQueryService {
 }
 ```
 
-## Database Migrations (Flyway)
+## 데이터베이스 마이그레이션 (Flyway)
 
 ```sql
 -- V1__create_users_table.sql
@@ -413,20 +413,20 @@ CREATE TABLE addresses (
 CREATE INDEX idx_addresses_user_id ON addresses(user_id);
 ```
 
-## Quick Reference
+## 빠른 참조
 
-| Annotation | Purpose |
+| 어노테이션 | 목적 |
 |------------|---------|
-| `@Entity` | Marks class as JPA entity |
-| `@Table` | Specifies table details and indexes |
-| `@Id` | Marks primary key field |
-| `@GeneratedValue` | Auto-generated primary key strategy |
-| `@Column` | Column constraints and mapping |
-| `@OneToMany/@ManyToOne` | One-to-many/many-to-one relationships |
-| `@ManyToMany` | Many-to-many relationships |
-| `@JoinColumn/@JoinTable` | Join column/table configuration |
-| `@Transactional` | Declares transaction boundaries |
-| `@Query` | Custom JPQL/native queries |
-| `@Modifying` | Marks query as UPDATE/DELETE |
-| `@EntityGraph` | Defines fetch graph for associations |
-| `@Version` | Optimistic locking version field |
+| `@Entity` | 클래스를 JPA 엔티티로 표시 |
+| `@Table` | 테이블 세부 사항 및 인덱스 지정 |
+| `@Id` | 기본 키 필드 표시 |
+| `@GeneratedValue` | 자동 생성 기본 키 전략 |
+| `@Column` | 컬럼 제약 조건 및 매핑 |
+| `@OneToMany/@ManyToOne` | 일대다/다대일 관계 |
+| `@ManyToMany` | 다대다 관계 |
+| `@JoinColumn/@JoinTable` | 조인 컬럼/테이블 설정 |
+| `@Transactional` | 트랜잭션 경계 선언 |
+| `@Query` | 커스텀 JPQL/네이티브 쿼리 |
+| `@Modifying` | 쿼리를 UPDATE/DELETE로 표시 |
+| `@EntityGraph` | 연관 관계 페치 그래프 정의 |
+| `@Version` | 낙관적 잠금 버전 필드 |

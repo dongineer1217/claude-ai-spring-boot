@@ -1,4 +1,4 @@
-# Cloud Native - Spring Cloud
+# 클라우드 네이티브 - Spring Cloud
 
 ## Spring Cloud Config Server
 
@@ -57,7 +57,7 @@ spring:
         initial-interval: 1000
 ```
 
-## Dynamic Configuration Refresh
+## 동적 설정 갱신
 
 ```java
 @RestController
@@ -82,7 +82,7 @@ public class ConfigController {
 // POST /actuator/refresh
 ```
 
-## Service Discovery - Eureka
+## 서비스 디스커버리 - Eureka
 
 ```java
 // Eureka Server
@@ -209,7 +209,7 @@ spring:
             allowed-headers: "*"
 ```
 
-## Circuit Breaker - Resilience4j
+## 서킷 브레이커 - Resilience4j
 
 ```java
 @Service
@@ -268,7 +268,7 @@ resilience4j:
         timeout-duration: 0s
 ```
 
-## Distributed Tracing - Micrometer Tracing
+## 분산 추적 - Micrometer Tracing
 
 ```java
 // application.yml
@@ -309,7 +309,7 @@ public class OrderService {
 }
 ```
 
-## Load Balancing with Spring Cloud LoadBalancer
+## Spring Cloud LoadBalancer를 통한 로드 밸런싱
 
 ```java
 @Configuration
@@ -351,7 +351,7 @@ public class UserClientService {
 }
 ```
 
-## Health Checks & Actuator
+## 헬스체크 & Actuator
 
 ```java
 @Component
@@ -404,7 +404,7 @@ management:
       application: ${spring.application.name}
 ```
 
-## Kubernetes Deployment
+## Kubernetes 배포
 
 ```yaml
 # deployment.yaml
@@ -465,7 +465,7 @@ spec:
   type: ClusterIP
 ```
 
-## Docker Configuration
+## Docker 설정
 
 ```dockerfile
 # Dockerfile (Multi-stage)
@@ -490,15 +490,15 @@ COPY --from=build ${DEPENDENCY}/BOOT-INF/classes /app
 ENTRYPOINT ["java","-cp","app:app/lib/*","com.example.Application"]
 ```
 
-## Quick Reference
+## 빠른 참조
 
-| Component | Purpose |
+| 컴포넌트 | 목적 |
 |-----------|---------|
-| **Config Server** | Centralized configuration management |
-| **Eureka** | Service discovery and registration |
-| **Gateway** | API gateway with routing, filtering, load balancing |
-| **Circuit Breaker** | Fault tolerance and fallback patterns |
-| **Load Balancer** | Client-side load balancing |
-| **Tracing** | Distributed tracing across services |
-| **Actuator** | Production-ready monitoring and management |
-| **Kubernetes** | Container orchestration and deployment |
+| **Config Server** | 중앙화된 설정 관리 |
+| **Eureka** | 서비스 디스커버리 및 등록 |
+| **Gateway** | 라우팅, 필터링, 로드 밸런싱을 갖춘 API 게이트웨이 |
+| **Circuit Breaker** | 장애 허용 및 폴백 패턴 |
+| **Load Balancer** | 클라이언트 사이드 로드 밸런싱 |
+| **Tracing** | 서비스 전반의 분산 추적 |
+| **Actuator** | 프로덕션 준비 모니터링 및 관리 |
+| **Kubernetes** | 컨테이너 오케스트레이션 및 배포 |

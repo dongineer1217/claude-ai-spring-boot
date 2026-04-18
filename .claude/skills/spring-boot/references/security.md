@@ -1,6 +1,6 @@
-# Security - Spring Security 6
+# 보안 - Spring Security 6
 
-## Security Configuration
+## 보안 설정
 
 ```java
 @Configuration
@@ -62,7 +62,7 @@ public class SecurityConfig {
 }
 ```
 
-## JWT Authentication Filter
+## JWT 인증 필터
 
 ```java
 @Component
@@ -123,7 +123,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 }
 ```
 
-## JWT Service
+## JWT 서비스
 
 ```java
 @Service
@@ -208,7 +208,7 @@ public class JwtService {
 }
 ```
 
-## UserDetailsService Implementation
+## UserDetailsService 구현
 
 ```java
 @Service
@@ -242,7 +242,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 }
 ```
 
-## Authentication Controller
+## 인증 컨트롤러
 
 ```java
 @RestController
@@ -284,7 +284,7 @@ public class AuthenticationController {
 }
 ```
 
-## Authentication Service
+## 인증 서비스
 
 ```java
 @Service
@@ -374,7 +374,7 @@ public class AuthenticationService {
 }
 ```
 
-## Method Security
+## 메서드 보안
 
 ```java
 @Service
@@ -408,7 +408,7 @@ public class UserService {
 }
 ```
 
-## OAuth2 Resource Server (JWT)
+## OAuth2 리소스 서버 (JWT)
 
 ```java
 @Configuration
@@ -453,27 +453,27 @@ public class OAuth2ResourceServerConfig {
 }
 ```
 
-## Quick Reference
+## 빠른 참조
 
-| Annotation | Purpose |
+| 어노테이션 | 목적 |
 |------------|---------|
-| `@EnableWebSecurity` | Enables Spring Security |
-| `@EnableMethodSecurity` | Enables method-level security annotations |
-| `@PreAuthorize` | Checks authorization before method execution |
-| `@PostAuthorize` | Checks authorization after method execution |
-| `@Secured` | Role-based method security |
-| `@WithMockUser` | Mock authenticated user in tests |
-| `@AuthenticationPrincipal` | Inject current user in controller |
+| `@EnableWebSecurity` | Spring Security 활성화 |
+| `@EnableMethodSecurity` | 메서드 수준 보안 어노테이션 활성화 |
+| `@PreAuthorize` | 메서드 실행 전 권한 확인 |
+| `@PostAuthorize` | 메서드 실행 후 권한 확인 |
+| `@Secured` | 역할 기반 메서드 보안 |
+| `@WithMockUser` | 테스트에서 인증된 사용자 모의 |
+| `@AuthenticationPrincipal` | 컨트롤러에 현재 사용자 주입 |
 
-## Security Best Practices
+## 보안 모범 사례
 
-- Always use HTTPS in production
-- Store JWT secret in environment variables
-- Use strong password encoding (BCrypt with strength 12+)
-- Implement token refresh mechanism
-- Add rate limiting to authentication endpoints
-- Validate all user inputs
-- Log security events
-- Keep dependencies updated
-- Use CSRF protection for state-changing operations
-- Implement proper session timeout
+- 프로덕션에서는 항상 HTTPS 사용
+- JWT 시크릿을 환경 변수에 저장
+- 강력한 패스워드 인코딩 사용 (BCrypt 강도 12+)
+- 토큰 갱신 메커니즘 구현
+- 인증 엔드포인트에 레이트 리미팅 추가
+- 모든 사용자 입력 유효성 검사
+- 보안 이벤트 로깅
+- 의존성 최신 상태 유지
+- 상태 변경 작업에 CSRF 보호 구현
+- 적절한 세션 타임아웃 구현

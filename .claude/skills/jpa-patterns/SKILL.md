@@ -1,39 +1,39 @@
 ---
 name: jpa-patterns
-description: JPA/Hibernate patterns and common pitfalls (N+1, lazy loading, transactions, queries). Use when user has JPA performance issues, LazyInitializationException, or asks about entity relationships and fetching strategies.
+description: JPA/Hibernate 패턴 및 일반적인 함정 (N+1, 지연 로딩, 트랜잭션, 쿼리). JPA 성능 문제, LazyInitializationException 또는 엔티티 관계 및 페칭 전략에 대해 묻는 경우 사용하세요.
 ---
 
-# JPA Patterns Skill
+# JPA 패턴 스킬
 
-Best practices and common pitfalls for JPA/Hibernate in Spring applications.
+Spring 애플리케이션에서 JPA/Hibernate의 모범 사례와 일반적인 함정.
 
-## When to Use
-- User mentions "N+1 problem" / "too many queries"
-- LazyInitializationException errors
-- Questions about fetch strategies (EAGER vs LAZY)
-- Transaction management issues
-- Entity relationship design
-- Query optimization
+## 사용 시기
+- 사용자가 "N+1 문제" / "쿼리가 너무 많음"을 언급할 때
+- LazyInitializationException 오류
+- 페칭 전략에 관한 질문 (EAGER vs LAZY)
+- 트랜잭션 관리 문제
+- 엔티티 관계 설계
+- 쿼리 최적화
 
 ---
 
-## Quick Reference: Common Problems
+## 빠른 참조: 일반적인 문제
 
-| Problem | Symptom | Solution |
+| 문제 | 증상 | 해결책 |
 |---------|---------|----------|
-| N+1 queries | Many SELECT statements | JOIN FETCH, @EntityGraph |
-| LazyInitializationException | Error outside transaction | Open Session in View, DTO projection, JOIN FETCH |
-| Slow queries | Performance issues | Pagination, projections, indexes |
-| Dirty checking overhead | Slow updates | Read-only transactions, DTOs |
-| Lost updates | Concurrent modifications | Optimistic locking (@Version) |
+| N+1 쿼리 | 많은 SELECT 문 | JOIN FETCH, @EntityGraph |
+| LazyInitializationException | 트랜잭션 외부에서 오류 | Open Session in View, DTO 프로젝션, JOIN FETCH |
+| 느린 쿼리 | 성능 문제 | 페이지네이션, 프로젝션, 인덱스 |
+| 더티 체킹 오버헤드 | 느린 업데이트 | 읽기 전용 트랜잭션, DTO |
+| 분실된 업데이트 | 동시 수정 | 낙관적 잠금 (@Version) |
 
 ---
 
-## N+1 Problem
+## N+1 문제
 
-> The #1 JPA performance killer
+> JPA 성능 킬러 1위
 
-### The Problem
+### 문제점
 
 ```java
 // ❌ BAD: N+1 queries
@@ -54,7 +54,7 @@ for (Author author : authors) {
 // Result: 1 + N queries (if 100 authors = 101 queries)
 ```
 
-### Solution 1: JOIN FETCH (JPQL)
+### 해결책 1: JOIN FETCH (JPQL)
 
 ```java
 // ✅ GOOD: Single query with JOIN FETCH
@@ -68,7 +68,7 @@ public interface AuthorRepository extends JpaRepository<Author, Long> {
 List<Author> authors = authorRepository.findAllWithBooks();
 ```
 
-### Solution 2: @EntityGraph
+### 해결책 2: @EntityGraph
 
 ```java
 // ✅ GOOD: EntityGraph for declarative fetching
@@ -93,7 +93,7 @@ public class Author {
 }
 ```
 
-### Solution 3: Batch Fetching
+### 해결책 3: 배치 페칭
 
 ```java
 // ✅ GOOD: Batch fetching (Hibernate-specific)
@@ -109,7 +109,7 @@ public class Author {
 spring.jpa.properties.hibernate.default_batch_fetch_size=25
 ```
 
-### Detecting N+1
+### N+1 감지
 
 ```yaml
 # Enable SQL logging to detect N+1
@@ -128,9 +128,9 @@ logging:
 
 ---
 
-## Lazy Loading
+## 지연 로딩
 
-### FetchType Basics
+### FetchType 기본 사항
 
 ```java
 @Entity
@@ -146,7 +146,7 @@ public class Order {
 }
 ```
 
-### Best Practice: Default to LAZY
+### 모범 사례: 기본적으로 LAZY 사용
 
 ```java
 // ✅ GOOD: Always use LAZY, fetch when needed
@@ -178,16 +178,16 @@ Order order = orderService.getOrder(1L);
 order.getItems().size();  // 💥 LazyInitializationException!
 ```
 
-### Solutions for LazyInitializationException
+### LazyInitializationException 해결책
 
-**Solution 1: JOIN FETCH in query**
+**해결책 1: 쿼리에서 JOIN FETCH 사용**
 ```java
 // ✅ Fetch needed associations in query
 @Query("SELECT o FROM Order o JOIN FETCH o.items WHERE o.id = :id")
 Optional<Order> findByIdWithItems(@Param("id") Long id);
 ```
 
-**Solution 2: @Transactional on service method**
+**해결책 2: 서비스 메서드에 @Transactional 적용**
 ```java
 // ✅ Keep transaction open while accessing
 @Service

@@ -1,6 +1,6 @@
 ---
 name: spring-boot
-description: Spring Boot 3.x development - REST APIs, JPA, Security, Testing, and Cloud-native patterns. Use for building enterprise Java applications with Spring Boot.
+description: Spring Boot 3.x 개발 - REST API, JPA, Security, Testing, 클라우드 네이티브 패턴. Spring Boot로 엔터프라이즈 Java 애플리케이션을 구축할 때 사용하세요.
 metadata:
   version: "2.0.0"
   domain: backend
@@ -10,22 +10,22 @@ metadata:
   output-format: code
 ---
 
-# Spring Boot Skill
+# Spring Boot 스킬
 
-Enterprise Spring Boot 3.x development with focus on clean architecture and production-ready code.
+클린 아키텍처와 프로덕션 준비 코드에 중점을 둔 엔터프라이즈 Spring Boot 3.x 개발.
 
-## Core Workflow
+## 핵심 워크플로우
 
-1. **Analyze** - Understand requirements, identify service boundaries, APIs, data models
-2. **Design** - Plan architecture, confirm design before coding
-3. **Implement** - Build with constructor injection and layered architecture
-4. **Secure** - Add Spring Security, OAuth2, method security; verify tests pass
-5. **Test** - Write unit, integration tests; run `./mvnw test` and confirm all pass
-6. **Deploy** - Configure health checks via Actuator; validate `/actuator/health` returns UP
+1. **분석** - 요구사항 파악, 서비스 경계, API, 데이터 모델 식별
+2. **설계** - 아키텍처 계획, 코딩 전 설계 확인
+3. **구현** - 생성자 주입 및 계층 아키텍처로 빌드
+4. **보안** - Spring Security, OAuth2, 메서드 보안 추가; 테스트 통과 확인
+5. **테스트** - 단위, 통합 테스트 작성; `./mvnw test` 실행 후 모두 통과 확인
+6. **배포** - Actuator를 통한 헬스체크 설정; `/actuator/health`가 UP 반환 확인
 
-## Quick Start Templates
+## 빠른 시작 템플릿
 
-### Entity
+### 엔티티
 ```java
 @Entity
 @Table(name = "products")
@@ -44,14 +44,14 @@ public class Product {
 }
 ```
 
-### Repository
+### 리포지토리
 ```java
 public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByNameContainingIgnoreCase(String name);
 }
 ```
 
-### Service
+### 서비스
 ```java
 @Service
 @Transactional(readOnly = true)
@@ -76,7 +76,7 @@ public class ProductService {
 }
 ```
 
-### REST Controller
+### REST 컨트롤러
 ```java
 @RestController
 @RequestMapping("/api/v1/products")
@@ -109,7 +109,7 @@ public record ProductRequest(
 ) {}
 ```
 
-### Global Exception Handler
+### 전역 예외 핸들러
 ```java
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -129,7 +129,7 @@ public class GlobalExceptionHandler {
 }
 ```
 
-### Test Slice
+### 테스트 슬라이스
 ```java
 @WebMvcTest(ProductController.class)
 class ProductControllerTest {
@@ -151,40 +151,40 @@ class ProductControllerTest {
 }
 ```
 
-## Reference Guide
+## 참조 가이드
 
-Load detailed patterns based on context:
+컨텍스트에 따라 상세 패턴을 로드하세요:
 
-| Topic | Reference | When to Load |
+| 주제 | 참조 | 로드 시기 |
 |-------|-----------|-------------|
-| Web/REST | `references/web.md` | Controllers, validation, exception handling |
-| Data Access | `references/data.md` | JPA, repositories, transactions, queries |
-| Security | `references/security.md` | Spring Security 6, OAuth2, JWT, auth |
-| Cloud/Config | `references/cloud.md` | Config server, discovery, resilience |
-| Testing | `references/testing.md` | Unit, integration, slice tests |
+| Web/REST | `references/web.md` | 컨트롤러, 유효성 검사, 예외 처리 |
+| 데이터 접근 | `references/data.md` | JPA, 리포지토리, 트랜잭션, 쿼리 |
+| 보안 | `references/security.md` | Spring Security 6, OAuth2, JWT, 인증 |
+| 클라우드/설정 | `references/cloud.md` | Config 서버, 디스커버리, 복원력 |
+| 테스팅 | `references/testing.md` | 단위, 통합, 슬라이스 테스트 |
 
-## Constraints
+## 제약 사항
 
-### MUST DO
-- Constructor injection (no field injection)
-- `@Valid` on all request bodies
-- `@Transactional` for multi-step writes
-- `@Transactional(readOnly = true)` for reads
-- Type-safe config with `@ConfigurationProperties`
-- Global exception handling with `@RestControllerAdvice`
-- Externalize secrets (use env vars, not properties files)
+### 반드시 할 것
+- 생성자 주입 (필드 주입 금지)
+- 모든 요청 바디에 `@Valid`
+- 다단계 쓰기에 `@Transactional`
+- 읽기에 `@Transactional(readOnly = true)`
+- `@ConfigurationProperties`로 타입 안전 설정
+- `@RestControllerAdvice`로 전역 예외 처리
+- 시크릿 외부화 (환경 변수 사용, properties 파일에 저장 금지)
 
-### MUST NOT DO
-- Field injection (`@Autowired` on fields)
-- Skip input validation on endpoints
-- Mix blocking and reactive code
-- Store secrets in application.properties
-- Use deprecated Spring Boot 2.x patterns
-- Hardcode URLs, credentials, environment values
+### 절대 하지 말 것
+- 필드 주입 (필드에 `@Autowired`)
+- 엔드포인트에서 입력 유효성 검사 생략
+- 블로킹과 리액티브 코드 혼합
+- application.properties에 시크릿 저장
+- 더 이상 사용되지 않는 Spring Boot 2.x 패턴 사용
+- URL, 자격 증명, 환경 값 하드코딩
 
-## Architecture Patterns
+## 아키텍처 패턴
 
-**Project Structure:**
+**프로젝트 구조:**
 ```
 src/main/java/pl/piomin/services/
 ├── controller/     # REST endpoints
@@ -196,31 +196,31 @@ src/main/java/pl/piomin/services/
 └── exception/      # Custom exceptions + handler
 ```
 
-**Layering:**
+**레이어링:**
 - Controller → Service → Repository
-- Controller handles HTTP, validation
-- Service handles business logic, transactions
-- Repository handles data persistence
+- Controller: HTTP, 유효성 검사 처리
+- Service: 비즈니스 로직, 트랜잭션 처리
+- Repository: 데이터 영속성 처리
 
-**Clean Architecture Principles:**
-- Domain models independent of frameworks
-- Use case driven design
-- Dependency inversion (interfaces)
-- Clear boundaries between layers
+**클린 아키텍처 원칙:**
+- 프레임워크와 독립적인 도메인 모델
+- 유스케이스 중심 설계
+- 의존성 역전 (인터페이스)
+- 레이어 간 명확한 경계
 
-## Common Annotations
+## 일반적인 어노테이션
 
-| Annotation | Purpose |
+| 어노테이션 | 목적 |
 |------------|---------|
-| `@RestController` | REST controller (combines @Controller + @ResponseBody) |
-| `@Service` | Business logic component |
-| `@Repository` | Data access component |
-| `@Transactional` | Transaction management |
-| `@Valid` | Trigger validation |
-| `@ConfigurationProperties` | Bind properties to class |
-| `@EnableMethodSecurity` | Enable method security |
+| `@RestController` | REST 컨트롤러 (@Controller + @ResponseBody 결합) |
+| `@Service` | 비즈니스 로직 컴포넌트 |
+| `@Repository` | 데이터 접근 컴포넌트 |
+| `@Transactional` | 트랜잭션 관리 |
+| `@Valid` | 유효성 검사 트리거 |
+| `@ConfigurationProperties` | 클래스에 프로퍼티 바인딩 |
+| `@EnableMethodSecurity` | 메서드 보안 활성화 |
 
-## Reactive WebFlux Endpoint
+## 리액티브 WebFlux 엔드포인트
 
 ```java
 @RestController
@@ -267,6 +267,6 @@ public class SecurityConfig {
 }
 ```
 
-## Knowledge Base
+## 지식 베이스
 
 Spring Boot 3.x, Java 21, Spring WebFlux, Project Reactor, Spring Data JPA, Spring Security 6, OAuth2/JWT, Hibernate, R2DBC, Spring Cloud, Resilience4j, Micrometer, JUnit 5, TestContainers, Mockito, Maven/Gradle
